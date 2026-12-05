@@ -1,3 +1,5 @@
+import platform
+
 from .base import PlatformAdapter
 from .linux import LinuxAdapter
 from .windows import WindowsAdapter
