@@ -17,4 +17,4 @@ def get_adapter(system_name: str | None = None) -> PlatformAdapter:
             f"Неподдерживаемая операционная система: {name!r}. "
             f"Поддерживаются: Windows, Linux ({supported})."
         )
-    return adapter_class()aise NotImplementedError("Реализуйте выбор платформенного адаптера")
+    return adapter_class()
