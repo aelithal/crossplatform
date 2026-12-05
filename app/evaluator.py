@@ -146,7 +146,7 @@ def evaluate_checks(observations: dict, profile: dict) -> list[dict]:
 def aggregate_conclusion(checks: list[dict]) -> str:
     """Приоритет: FAIL -> NOT_READY, затем UNKNOWN -> UNDETERMINED, иначе READY."""
     if not checks:
-        return "UNDETERMINED"  # пустой набор проверок не может быть успехом
+        return "UNDETERMINED"
     statuses = [c.get("status") for c in checks]
     unexpected = set(statuses) - {PASS, FAIL, UNKNOWN}
     if unexpected:
