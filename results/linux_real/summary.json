@@ -1,0 +1,64 @@
+{
+  "product": "Агент проверки готовности рабочего места",
+  "profile": "Учебная система обработки обращений",
+  "generated_at_utc": "2026-12-06T07:03:41+00:00",
+  "mode": "REAL",
+  "scenario": null,
+  "environment": {
+    "python_version": "3.14.10",
+    "free_disk_mb": 630304,
+    "data_dir_writable": true,
+    "data_directory": "/home/netry/.local/share/readiness-agent",
+    "required_command": "sh",
+    "command_present": true,
+    "diagnostics": {},
+    "os_family": "Linux",
+    "os_version": "CachyOS",
+    "architecture": "x86_64"
+  },
+  "checks": [
+    {
+      "id": "os",
+      "status": "PASS",
+      "expected": "Windows или Linux",
+      "actual": "Linux",
+      "message": "ОС Linux поддерживается."
+    },
+    {
+      "id": "architecture",
+      "status": "PASS",
+      "expected": "arm64 или x86_64",
+      "actual": "x86_64",
+      "message": "Архитектура поддерживается."
+    },
+    {
+      "id": "python_version",
+      "status": "PASS",
+      "expected": ">= 3.10",
+      "actual": "3.14.10",
+      "message": "Python 3.14.10 удовлетворяет требованию."
+    },
+    {
+      "id": "disk_space",
+      "status": "PASS",
+      "expected": ">= 300 МБ",
+      "actual": "630304 МБ",
+      "message": "Свободного места достаточно."
+    },
+    {
+      "id": "data_dir_access",
+      "status": "PASS",
+      "expected": "создание, чтение и удаление временного файла",
+      "actual": "доступен",
+      "message": "Каталог данных доступен: /home/netry/.local/share/readiness-agent."
+    },
+    {
+      "id": "command",
+      "status": "PASS",
+      "expected": "наличие sh",
+      "actual": "найдена",
+      "message": "Команда sh найдена."
+    }
+  ],
+  "conclusion": "READY"
+}

@@ -7,7 +7,6 @@ from pathlib import Path
 from .platforms.base import PlatformAdapter
 
 _MB = 1024 * 1024
-# Ошибки, однозначно означающие «записывать нельзя» (это FAIL, а не UNKNOWN).
 _DENIED_ERRNOS = {errno.EACCES, errno.EPERM, errno.EROFS}
 
 
@@ -100,7 +99,7 @@ def collect_observations(adapter: PlatformAdapter) -> dict:
 
     try:
         data_dir: Path | None = Path(adapter.get_user_data_directory())
-    except Exception as error:  # адаптер не должен ронять весь сбор данных
+    except Exception as error:
         data_dir = None
         diagnostics["data_directory"] = f"не удалось определить каталог данных: {error}"
 

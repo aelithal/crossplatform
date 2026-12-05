@@ -11,13 +11,11 @@ class LinuxAdapter(PlatformAdapter):
         return {
             "os_family": "Linux",
             "os_version": self._distribution_name(),
-            # сырое значение (x86_64, aarch64 ...); нормализация — в evaluator
             "architecture": platform.machine() or None,
         }
 
     @staticmethod
     def _distribution_name() -> str:
-        # 1) /etc/os-release (или /usr/lib/os-release) через стандартную библиотеку
         try:
             info = platform.freedesktop_os_release()  # Python 3.10+
             name = info.get("PRETTY_NAME")
@@ -27,12 +25,10 @@ class LinuxAdapter(PlatformAdapter):
                 return name
         except (OSError, AttributeError):
             pass
-        # 2) резерв: версия ядра
         release = platform.release()
         return f"Linux (kernel {release})" if release else "Linux (дистрибутив не определён)"
 
     def get_user_data_directory(self) -> Path:
-        # Спецификация XDG: относительный XDG_DATA_HOME игнорируется.
         xdg = os.environ.get("XDG_DATA_HOME")
         if xdg and Path(xdg).is_absolute():
             base = Path(xdg)
