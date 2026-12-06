@@ -6,3 +6,6 @@ reports/
 __pycache__/
 .venv/
 *.pyc
+.~*
+~$*
+.~lock.*
