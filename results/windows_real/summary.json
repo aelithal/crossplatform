@@ -1,0 +1,64 @@
+{
+  "product": "Агент проверки готовности рабочего места",
+  "profile": "Учебная система обработки обращений",
+  "generated_at_utc": "2026-12-06T07:14:15+00:00",
+  "mode": "REAL",
+  "scenario": null,
+  "environment": {
+    "python_version": "3.14.2",
+    "free_disk_mb": 111655,
+    "data_dir_writable": true,
+    "data_directory": "C:\\Users\\Netry\\AppData\\Local\\ReadinessAgent",
+    "required_command": "cmd.exe",
+    "command_present": true,
+    "diagnostics": {},
+    "os_family": "Windows",
+    "os_version": "11 (10.0.26300)",
+    "architecture": "AMD64"
+  },
+  "checks": [
+    {
+      "id": "os",
+      "status": "PASS",
+      "expected": "Windows или Linux",
+      "actual": "Windows",
+      "message": "ОС Windows поддерживается."
+    },
+    {
+      "id": "architecture",
+      "status": "PASS",
+      "expected": "arm64 или x86_64",
+      "actual": "AMD64 (x86_64)",
+      "message": "Архитектура поддерживается."
+    },
+    {
+      "id": "python_version",
+      "status": "PASS",
+      "expected": ">= 3.10",
+      "actual": "3.14.2",
+      "message": "Python 3.14.2 удовлетворяет требованию."
+    },
+    {
+      "id": "disk_space",
+      "status": "PASS",
+      "expected": ">= 300 МБ",
+      "actual": "111655 МБ",
+      "message": "Свободного места достаточно."
+    },
+    {
+      "id": "data_dir_access",
+      "status": "PASS",
+      "expected": "создание, чтение и удаление временного файла",
+      "actual": "доступен",
+      "message": "Каталог данных доступен: C:\\Users\\Netry\\AppData\\Local\\ReadinessAgent."
+    },
+    {
+      "id": "command",
+      "status": "PASS",
+      "expected": "наличие cmd.exe",
+      "actual": "найдена",
+      "message": "Команда cmd.exe найдена."
+    }
+  ],
+  "conclusion": "READY"
+}
